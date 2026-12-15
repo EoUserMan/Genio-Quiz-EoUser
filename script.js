@@ -22,7 +22,7 @@ const questions = [
  {q:"Qual título foi publicado em 30 de novembro?",o:["ESSES VIDEOS IRRITAM","I will stick with you","Socorro @MiguelGamesyt.","Pangeia"],a:0},
  {q:"Qual título em inglês apareceu em dois Shorts seguidos no início de dezembro?",o:["Stay with me","I will stick with you","Among us forever","Don't leave me"],a:1},
  {q:"Qual é o título do Short publicado em 4 de dezembro às 16h?",o:["Pangeia","Socorro @MiguelGamesyt.","Rapaz... eu sou um alienígena","virei USERNAOFOBICO no among us"],a:1},
- {type:"hold",q:"Atenção: essa pergunta está de cabeça para baixo... ou quase.",o:["A","B","C","D"],prompt:"Segure o botão abaixo por 3 segundos. Não solte antes.",target:"SEGURE AQUI"},
+ {type:"rotate",q:"Seu celular também faz parte do desafio. Vire o aparelho de cabeça para baixo.",o:["A","B","C","D"],prompt:"Gire o celular até ficar de cabeça para baixo. Se o navegador não detectar o sensor, use o botão de alternativa de movimento."},
  {q:"Complete o título: “Rapaz... eu sou um...”",o:["...impostor","...alienígena","...caqui","...mentalista"],a:1},
  {q:"Qual Short tem o título “Mimir #amongus”?",o:["O publicado em 6 de dezembro","O publicado em 1 de dezembro","O publicado em 10 de dezembro","O publicado em 14 de dezembro"],a:0},
  {q:"Qual é o título do Short que fala de uma partida com 67 pessoas?",o:["67 pessoas nessa partida (nem tô zuando)","67 impostores no Among Us","A maior partida do mundo","67 pessoas e um impostor"],a:0},
@@ -39,7 +39,7 @@ const errors=[
  "Você caiu nessa? Volte para a pergunta 1!"
 ];
 const $=id=>document.getElementById(id);
-let current=0,locked=false,waitTimer=null;
+let current=0,locked=false,waitTimer=null,orientationHandler=null;
 const intro=$("intro"),game=$("game"),result=$("result");
 function showScreen(screen){[intro,game,result].forEach(s=>s.classList.add("hidden"));screen.classList.remove("hidden");}
 function start(){if(waitTimer)clearInterval(waitTimer);waitTimer=null;current=0;locked=false;showScreen(game);render();}
