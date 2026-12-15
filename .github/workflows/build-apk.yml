@@ -1,0 +1,37 @@
+name: Compilar APK Gênio Quiz EoUser
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Criar estrutura Android
+        run: |
+          flutter create --platforms=android --org com.eouser --project-name genio_quiz_eouser scaffold
+          cp -R scaffold/android ./android
+      - name: Baixar dependências
+        run: flutter pub get
+      - name: Validar projeto
+        run: flutter analyze
+      - name: Compilar APK release
+        run: flutter build apk --release
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: UserMods-GenioQuiz-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
