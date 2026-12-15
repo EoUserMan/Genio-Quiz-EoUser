@@ -1,5 +1,5 @@
 const questions = [
- {q:"Em que dia o canal EoUserAmong foi criado?",o:["10 de fevereiro de 2025","10 de março de 2025"," fevereiro de 2024","15 de fevereiro de 2025"],a:0},
+ {q:"Em que dia o canal EoUserAmong foi criado?",o:["10 de fevereiro de 2025","10 de março de 2025","15 de fevereiro de 2024","15 de fevereiro de 2025"],a:0},
  {q:"Antes de Among Us, qual era o tema do canal?",o:["Minecraft","Roblox","Free Fire","Geometry Dash"],a:1},
  {q:"Qual foi o título do Short publicado em 6 de dezembro com a frase que virou meme?",o:["QUEM ENTENDEU ENTENDEU","5 KILLS CARA","COMO?","minha função e preguiça"],a:0},
  {q:"Qual destes é o título do vídeo publicado em 5 de dezembro?",o:["A AI CHAVINHO","Pangeia","Mimir","AURA"],a:1},
@@ -42,7 +42,7 @@ const $=id=>document.getElementById(id);
 let current=0,locked=false,waitTimer=null;
 const intro=$("intro"),game=$("game"),result=$("result");
 function showScreen(screen){[intro,game,result].forEach(s=>s.classList.add("hidden"));screen.classList.remove("hidden");}
-function start(){current=0;locked=false;showScreen(game);render();}
+function start(){if(waitTimer)clearInterval(waitTimer);waitTimer=null;current=0;locked=false;showScreen(game);render();}
 function render(){
  const item=questions[current],n=current+1;
  locked=false;$("progress-label").textContent=`PERGUNTA ${String(n).padStart(2,"0")} / 30`;
