@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sensors_plus/sensors_plus.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() => runApp(const EoQuizApp());
 
@@ -10,9 +11,10 @@ class EoQuizApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
     title: 'Gênio Quiz EoUser',
-    theme: ThemeData.dark().copyWith(
-      scaffoldBackgroundColor: const Color(0xFF090909),
-      colorScheme: const ColorScheme.dark(primary: Color(0xFF9B4DFF), surface: Color(0xFF171717)),
+    theme: ThemeData.light().copyWith(
+      scaffoldBackgroundColor: Colors.white,
+      colorScheme: const ColorScheme.light(primary: Color(0xFF9B4DFF), surface: Colors.white),
+      textTheme: GoogleFonts.caveatTextTheme(ThemeData.light().textTheme).apply(bodyColor: Colors.black, displayColor: Colors.black),
     ),
     home: const QuizHome(),
   );
@@ -193,39 +195,118 @@ class _QuizHomeState extends State<QuizHome> {
 
   Widget _pill(String text) => Container(padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14), decoration: BoxDecoration(color: const Color(0xFF8B35F5), borderRadius: BorderRadius.circular(12)), child: Text(text, style: const TextStyle(fontWeight: FontWeight.bold)));
 
+  Widget classicButton(String label, VoidCallback? onTap, {double height = 62}) {
+    return SizedBox(
+      height: height,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFFAA7600),
+          foregroundColor: Colors.black,
+          disabledBackgroundColor: const Color(0xFFAA7600),
+          disabledForegroundColor: Colors.black,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+          shape: RoundedRectangleBorder(
+            side: const BorderSide(color: Color(0xFF8D3D12), width: 4),
+            borderRadius: BorderRadius.circular(3),
+          ),
+        ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(label, textAlign: TextAlign.center,
+            style: GoogleFonts.caveat(fontSize: 27, fontWeight: FontWeight.w700)),
+        ),
+      ),
+    );
+  }
+
+  void showInfo(String title, String body) {
+    showDialog(context: context, builder: (_) => AlertDialog(
+      backgroundColor: Colors.white,
+      title: Text(title, style: GoogleFonts.caveat(fontSize: 30, color: Colors.black)),
+      content: Text(body, style: GoogleFonts.caveat(fontSize: 22, color: Colors.black)),
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('VOLTAR'))],
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
-    if (index == -1) return Scaffold(body: SafeArea(child: Center(child: SingleChildScrollView(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      Image.asset('eouser-skin.webp', width: 220, height: 220, fit: BoxFit.contain),
-      const SizedBox(height: 16), const Text('GÊNIO QUIZ', style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900, letterSpacing: 2)),
-      const Text('EOUSER', style: TextStyle(color: Color(0xFFAD6AFF), fontSize: 24, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 8), const Text('30 perguntas. Você conhece mesmo o canal?', textAlign: TextAlign.center),
-      const SizedBox(height: 28), ElevatedButton(style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 16)), onPressed: start, child: const Text('COMEÇAR')),
-    ])))));
-    if (index >= 30) return Scaffold(body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      Image.asset('eouser-skin.webp', width: 180, height: 180, fit: BoxFit.contain),
-      const Text('VOCÊ CONSEGUIU!', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
-      const Text('Você conhece o EoUserAmong!', style: TextStyle(color: Colors.white70)),
-      const SizedBox(height: 24), ElevatedButton(onPressed: () => setState(() { index = -1; rotating = false; }), child: const Text('VOLTAR AO INÍCIO')),
-    ])));
+    if (index == -1) {
+      return Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(child: LayoutBuilder(builder: (context, constraints) =>
+          SingleChildScrollView(child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Text('Gênio Quiz', style: GoogleFonts.caveat(fontSize: 58, fontWeight: FontWeight.w700, color: Colors.black)),
+                const SizedBox(height: 8),
+                Image.asset('eouser-skin.webp', width: 190, height: 190, fit: BoxFit.contain),
+                const SizedBox(height: 12),
+                SizedBox(width: 250, child: Column(children: [
+                  classicButton('Começar', start, height: 58),
+                  const SizedBox(height: 10),
+                  classicButton('Instruções', () => showInfo('Instruções', 'Responda às 30 perguntas. Cuidado: algumas fases escondem pegadinhas! Se errar, você volta para a primeira pergunta.'), height: 58),
+                  const SizedBox(height: 10),
+                  classicButton('Créditos', () => showInfo('Créditos', 'Gênio Quiz EoUser\nFeito para os fãs do canal EoUserAmong.'), height: 58),
+                ])),
+                const SizedBox(height: 18),
+                Text('Uma aventura cheia de pegadinhas!', style: GoogleFonts.caveat(fontSize: 21, color: Colors.black)),
+              ]),
+            ),
+          )),
+        )),
+      );
+    }
+    if (index >= 30) {
+      return Scaffold(backgroundColor: Colors.white, body: SafeArea(child: Center(child: Column(
+        mainAxisAlignment: MainAxisAlignment.center, children: [
+          Text('Parabéns!', style: GoogleFonts.caveat(fontSize: 54, fontWeight: FontWeight.bold, color: Colors.black)),
+          Image.asset('eouser-skin.webp', width: 190, height: 190, fit: BoxFit.contain),
+          Text('Você venceu o Gênio Quiz EoUser!', textAlign: TextAlign.center, style: GoogleFonts.caveat(fontSize: 28, color: Colors.black)),
+          const SizedBox(height: 24),
+          SizedBox(width: 230, child: classicButton('Voltar ao menu', () => setState(() { index = -1; rotating = false; }), height: 58)),
+        ],
+      ))));
+    }
     final q = questions[index];
-    return Scaffold(body: SafeArea(child: Padding(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text('PERGUNTA ${index + 1} / 30', style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)), const Icon(Icons.bolt, color: Color(0xFFAD6AFF))]),
-      const SizedBox(height: 10),
-      ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(value: (index + 1) / 30, minHeight: 7, backgroundColor: Colors.white12, color: const Color(0xFF9B4DFF))),
-      const SizedBox(height: 28),
-      Text(q.trick == null ? 'CONHECIMENTO DO CANAL' : 'TESTE DE ATENÇÃO', style: const TextStyle(color: Color(0xFFB982FF), fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
-      const SizedBox(height: 12),
-      Text(q.question, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-      const SizedBox(height: 22),
-      ...List.generate(4, (i) => Padding(padding: const EdgeInsets.only(bottom: 10), child: OutlinedButton(
-        style: OutlinedButton.styleFrom(alignment: Alignment.centerLeft, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16), side: const BorderSide(color: Colors.white24), foregroundColor: Colors.white),
-        onPressed: locked ? null : () => choose(i),
-        child: Text('${String.fromCharCode(65+i)}   ${q.options[i]}'),
-      ))),
-      if (q.trick != null && !locked) Expanded(child: Center(child: trickWidget(q.trick!))),
-      if (feedback != null) Container(margin: const EdgeInsets.only(top: 14), padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: passedTrick ? Colors.green.withOpacity(.15) : Colors.red.withOpacity(.15), borderRadius: BorderRadius.circular(12)), child: Text(feedback!, textAlign: TextAlign.center, style: TextStyle(color: passedTrick ? Colors.greenAccent : Colors.redAccent, fontWeight: FontWeight.bold))),
-      if (locked) Padding(padding: const EdgeInsets.only(top: 12), child: ElevatedButton(onPressed: passedTrick ? next : start, child: Text(passedTrick ? 'PRÓXIMA PERGUNTA' : 'VOLTAR AO INÍCIO ↻'))),
-    ]))));
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(width: 48, height: 48, alignment: Alignment.center,
+              decoration: BoxDecoration(color: const Color(0xFFB99ACB), shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFF8D3D12), width: 4)),
+              child: Text('${index + 1}.', style: GoogleFonts.caveat(fontSize: 25, fontWeight: FontWeight.bold, color: Colors.black))),
+            const Spacer(),
+            Text('Gênio Quiz EoUser', style: GoogleFonts.caveat(fontSize: 23, color: Colors.black)),
+          ]),
+          const SizedBox(height: 18),
+          Expanded(flex: 3, child: Center(child: SingleChildScrollView(child: Text(
+            q.question, textAlign: TextAlign.center,
+            style: GoogleFonts.caveat(fontSize: 34, fontWeight: FontWeight.w700, color: Colors.black),
+          )))),
+          if (q.trick != null) Expanded(flex: 2, child: Center(child: trickWidget(q.trick!))),
+          if (q.trick == null) const Spacer(flex: 1),
+          Expanded(flex: 4, child: GridView.count(
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 2, crossAxisSpacing: 12, mainAxisSpacing: 12,
+            childAspectRatio: 2.45,
+            children: List.generate(4, (i) => classicButton(q.options[i], locked ? null : () => choose(i), height: double.infinity)),
+          )),
+          if (feedback != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(feedback!, textAlign: TextAlign.center,
+            style: GoogleFonts.caveat(fontSize: 23, fontWeight: FontWeight.bold, color: passedTrick ? Colors.green : Colors.red))),
+          if (locked) Padding(padding: const EdgeInsets.only(top: 8), child: classicButton(
+            passedTrick ? 'Próxima pergunta' : 'Voltar ao começo',
+            passedTrick ? next : start, height: 48)),
+          const SizedBox(height: 3),
+          Align(alignment: Alignment.centerRight, child: Text('EoUserAmong', style: GoogleFonts.caveat(fontSize: 15, color: Colors.black54))),
+        ]),
+      )),
+    );
   }
 }
