@@ -1,31 +1,14 @@
 # Gênio Quiz EoUser
 
-Quiz web mobile-first inspirado nos jogos de pegadinhas clássicos, com perguntas sobre o canal **EoUserAmong**.
+Aplicativo Android desenvolvido em Flutter (Dart).
 
-## Como jogar
-- Abra `index.html` em um navegador ou publique o repositório com GitHub Pages.
-- São 30 perguntas, cada uma com quatro alternativas.
-- As perguntas 6, 12, 18, 24 e 30 são desafios de interação/trollagens.
-- Uma resposta errada reinicia o jogo na pergunta 1.
-- O jogo não apresenta uma tela de gabarito.
+## Compilar APK
 
-## Avatar
-- `eouser-skin.webp`: avatar enviado pelo criador, com fundo transparente, usado nas telas inicial e final.
+O GitHub Actions compila automaticamente o APK de lançamento a cada atualização na branch `main`.
 
-## Validação e publicação
-- O workflow `.github/workflows/pages.yml` verifica a sintaxe de `script.js` e publica o site no GitHub Pages quando o Actions e o Pages estiverem habilitados.
-- Este projeto é um jogo web (HTML/CSS/JavaScript), portanto não gera APK Android por compilação nativa.
+1. Abra a aba **Actions**.
+2. Entre na execução **Compilar APK Gênio Quiz EoUser**.
+3. Baixe o artefato `UserMods-GenioQuiz-APK`.
+4. Extraia o arquivo `app-release.apk` e instale no Android.
 
-## Arquivos
-- `index.html`: estrutura do jogo.
-- `style.css`: visual responsivo.
-- `script.js`: perguntas, validação e mecânicas.
-
-## Publicar no GitHub Pages
-1. Abra **Settings** do repositório.
-2. Entre em **Pages**.
-3. Em **Build and deployment**, selecione **Deploy from a branch**.
-4. Selecione a branch `main` e a pasta `/ (root)`.
-5. Salve e aguarde a publicação.
-
-Projeto brasileiro.
+Também é possível iniciar a compilação manualmente em **Actions → Compilar APK Gênio Quiz EoUser → Run workflow**.
