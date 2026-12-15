@@ -9,6 +9,13 @@ Quiz web mobile-first inspirado nos jogos de pegadinhas clássicos, com pergunta
 - Uma resposta errada reinicia o jogo na pergunta 1.
 - O jogo não apresenta uma tela de gabarito.
 
+## Avatar
+- `eouser-skin.webp`: avatar enviado pelo criador, com fundo transparente, usado nas telas inicial e final.
+
+## Validação e publicação
+- O workflow `.github/workflows/pages.yml` verifica a sintaxe de `script.js` e publica o site no GitHub Pages quando o Actions e o Pages estiverem habilitados.
+- Este projeto é um jogo web (HTML/CSS/JavaScript), portanto não gera APK Android por compilação nativa.
+
 ## Arquivos
 - `index.html`: estrutura do jogo.
 - `style.css`: visual responsivo.
