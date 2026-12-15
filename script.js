@@ -91,3 +91,78 @@ function setupTrick(item){
  }
 }
 $("start").addEventListener("click",start);$("restart").addEventListener("click",start);
+
+// Mensagens diferentes para cada pergunta errada.
+errors.splice(0, errors.length,
+ "Você não me conhece nem um pouco né? Volta para o começo!",
+ "Essa memória de Among Us tá meio suspeita... recomece!",
+ "Eita, confundiu os vídeos! Volte à pergunta 1.",
+ "O impostor da memória atacou. Tente de novo!",
+ "Essa resposta não passou pela reunião. Recomece!",
+ "Você caiu na pegadinha e ainda errou? Volte!",
+ "Nem o Crewmate mais distraído erraria essa...",
+ "O EoUser tá vendo isso! Comece de novo.",
+ "Resposta errada! Seu conhecimento foi ejetado.",
+ "Essa não! Volte para o início do desafio.",
+ "Você pulou algum vídeo? Recomece e tente lembrar.",
+ "O cérebro deu tela preta. Bora do começo!",
+ "Essa resposta foi mais suspeita que um vent.",
+ "Não foi dessa vez. Refaça o caminho.",
+ "A memória te sabotou. Volte à primeira pergunta.",
+ "Você perdeu a reunião! Comece de novo.",
+ "Esse chute não convenceu ninguém. Tente novamente.",
+ "O impostor venceu sua memória. Volte ao início.",
+ "Quase, mas não! O desafio recomeça.",
+ "Você confundiu os Shorts! Tente outra vez.",
+ "Essa resposta não tem álibi. Recomece!",
+ "O EoUser não deixaria passar essa. Volte!",
+ "Você foi eliminado da pergunta. Comece de novo.",
+ "Essa memória precisa de uma atualização. Recomece.",
+ "O sabotador desligou sua memória. Tente novamente.",
+ "Você não escapou dessa. Volte para a pergunta 1.",
+ "Resposta errada! A nave não vai esperar.",
+ "Nem com mapa você achava essa resposta. Recomece.",
+ "Essa foi de cair no espaço. Volte ao início.",
+ "Fim de jogo! Quer dizer... começo de novo!"
+);
+
+// A pergunta 24 usa o sensor de orientação quando disponível e mantém um fallback.
+const originalSetupTrick = setupTrick;
+setupTrick = function(item){
+  originalSetupTrick(item);
+  if(item.type !== "rotate") return;
+  const area=$("trick-area");
+  const status=document.createElement("div");
+  status.className="drag-target";
+  status.textContent="Aguardando o celular ficar de cabeça para baixo...";
+  const enable=document.createElement("button");
+  enable.className="trick-target";
+  enable.textContent="ATIVAR SENSOR";
+  const fallback=document.createElement("button");
+  fallback.className="trick-target";
+  fallback.style.marginLeft="8px";
+  fallback.textContent="JÁ VIREI";
+  const listen=()=>{
+    const handler=(event)=>{
+      const beta=event.beta;
+      const angle=screen.orientation && typeof screen.orientation.angle === "number" ? screen.orientation.angle : window.orientation;
+      if((typeof angle === "number" && Math.abs(angle) >= 150) || (typeof beta === "number" && beta < -60 && beta > -120)){
+        window.removeEventListener("deviceorientation",handler);
+        successTrick("Boa! O celular virou e você passou pela pegadinha.");
+      }
+    };
+    window.addEventListener("deviceorientation",handler);
+    status.textContent="Sensor ativo. Vire o aparelho 180 graus.";
+  };
+  enable.addEventListener("click",async()=>{
+    try{
+      if(typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function"){
+        const permission=await DeviceOrientationEvent.requestPermission();
+        if(permission !== "granted"){status.textContent="Permissão negada. Use JÁ VIREI como alternativa.";return;}
+      }
+      listen();
+    }catch(e){status.textContent="Sensor indisponível. Use JÁ VIREI como alternativa.";}
+  });
+  fallback.addEventListener("click",()=>successTrick("Você completou o desafio de rotação!"));
+  area.append(status,enable,fallback);
+};
