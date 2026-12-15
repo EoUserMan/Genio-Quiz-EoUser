@@ -107,13 +107,14 @@ class _QuizHomeState extends State<QuizHome> {
   Timer? timer;
   StreamSubscription<AccelerometerEvent>? sensor;
   bool rotating = false;
+  bool waitStarted = false;
 
   @override
   void dispose() { timer?.cancel(); sensor?.cancel(); super.dispose(); }
 
   void start() {
     timer?.cancel(); sensor?.cancel();
-    setState(() { index = 0; locked = false; feedback = null; passedTrick = false; });
+    setState(() { index = 0; locked = false; feedback = null; passedTrick = false; rotating = false; waitStarted = false; });
   }
 
   void wrong() {
@@ -127,7 +128,7 @@ class _QuizHomeState extends State<QuizHome> {
     if (index == 29) {
       setState(() { index = 30; feedback = null; locked = true; });
     } else {
-      setState(() { index++; locked = false; feedback = null; passedTrick = false; });
+      setState(() { index++; locked = false; feedback = null; passedTrick = false; rotating = false; waitStarted = false; });
     }
   }
 
@@ -177,7 +178,7 @@ class _QuizHomeState extends State<QuizHome> {
           DragTarget<String>(onAcceptWithDetails: (_) => success('Você sacou a pegadinha!'), builder: (context, candidates, rejects) => Container(width: 210, height: 70, alignment: Alignment.center, decoration: BoxDecoration(border: Border.all(color: Colors.deepPurpleAccent, width: 2, style: BorderStyle.solid), borderRadius: BorderRadius.circular(14)), child: const Text('SOLTE AQUI'))),
         ]);
       case 'wait':
-        if (!rotating) { rotating = true; WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted && index == 17 && !locked) beginWait(); }); }
+        if (!waitStarted) { waitStarted = true; WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted && index == 17 && !locked) beginWait(); }); }
         return Column(children: [Text(countdown > 0 ? '$countdown' : 'AGORA', style: const TextStyle(fontSize: 46, fontWeight: FontWeight.bold, color: Colors.deepPurpleAccent)), if (countdown <= 0) ElevatedButton(onPressed: () => success('A paciência valeu a pena.'), child: const Text('CONTINUAR'))]);
       case 'rotate':
         return Column(children: [const Icon(Icons.screen_rotation, size: 54, color: Colors.deepPurpleAccent), const SizedBox(height: 12), ElevatedButton(onPressed: beginRotate, child: const Text('ATIVAR SENSOR')), TextButton(onPressed: () => success('Você completou o desafio de rotação!'), child: const Text('JÁ VIREI'))]);
