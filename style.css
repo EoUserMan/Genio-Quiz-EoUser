@@ -31,7 +31,7 @@ h1 span{color:#a6a6b0}
 .progress-head{display:flex;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:1.3px;color:#b8b8c1}
 .progress-track{height:5px;border-radius:10px;background:#27272e;margin:12px 0 25px;overflow:hidden}
 #progress-fill{height:100%;width:3.33%;background:#f3f3f5;border-radius:10px;transition:width .25s}
-.question-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#17171c,#101014);padding:23px 20px 20px;box-shadow:0 20px 60px #0004}
+.question-card{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#17171c,#101014);padding:23px 20px 20px;box-shadow:0 20px 60px #0004}
 .question-meta{display:flex;justify-content:space-between;align-items:center;color:#9999a4;font-size:9px;font-weight:800;letter-spacing:1.5px}
 #question-number{border:1px solid #3a3a43;border-radius:7px;padding:6px 8px;color:#fff}
 h2{font:600 clamp(22px,5vw,30px)/1.2 'Space Grotesk';letter-spacing:-.7px;margin:27px 0 8px}
