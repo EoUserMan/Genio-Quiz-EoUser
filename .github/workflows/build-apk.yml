@@ -24,6 +24,14 @@ jobs:
         run: |
           flutter create --platforms=android --org com.eouser --project-name genio_quiz_eouser scaffold
           cp -R scaffold/android ./android
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          content = manifest.read_text()
+          content = content.replace('android:label="genio_quiz_eouser"', 'android:label="Genio Quiz EoUser"')
+          content = content.replace('<activity\\n', '<activity\\n            android:screenOrientation="landscape"\\n', 1)
+          manifest.write_text(content)
+          PY
       - name: Baixar dependências
         run: flutter pub get
       - name: Validar projeto
