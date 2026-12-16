@@ -17,3 +17,4 @@ flutter:
   uses-material-design: true
   assets:
     - eouser-skin.webp
+    - assets/genio_quiz_icon.jpg
