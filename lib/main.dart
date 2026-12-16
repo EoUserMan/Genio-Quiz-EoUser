@@ -248,21 +248,55 @@ class _QuizHomeState extends State<QuizHome> {
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text('Gênio Quiz', style: GoogleFonts.caveat(fontSize: 58, fontWeight: FontWeight.w700, color: Colors.black)),
-                const SizedBox(height: 8),
-                Image.asset('eouser-skin.webp', width: 190, height: 190, fit: BoxFit.contain),
-                const SizedBox(height: 12),
-                SizedBox(width: 250, child: Column(children: [
-                  classicButton('Começar', start, height: 58),
-                  const SizedBox(height: 10),
-                  classicButton('Instruções', () => showInfo('Instruções', 'Responda às 30 perguntas. Cuidado: algumas fases escondem pegadinhas! Se errar, você volta para a primeira pergunta.'), height: 58),
-                  const SizedBox(height: 10),
-                  classicButton('Créditos', () => showInfo('Créditos', 'Gênio Quiz EoUser\nFeito para os fãs do canal EoUserAmong.'), height: 58),
-                ])),
-                const SizedBox(height: 18),
-                Text('Uma aventura cheia de pegadinhas!', style: GoogleFonts.caveat(fontSize: 21, color: Colors.black)),
-              ]),
+              child: LayoutBuilder(builder: (context, box) {
+                final wide = box.maxWidth > box.maxHeight;
+                if (wide) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(flex: 5, child: Center(
+                        child: Image.asset('eouser-skin.webp',
+                          width: box.maxWidth * 0.34,
+                          height: box.maxHeight * 0.82,
+                          fit: BoxFit.contain),
+                      )),
+                      Expanded(flex: 6, child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text('Genio Quiz', textAlign: TextAlign.center,
+                            style: GoogleFonts.caveat(fontSize: 54, fontWeight: FontWeight.w700, color: Colors.black)),
+                          const SizedBox(height: 12),
+                          Row(children: [
+                            Expanded(child: classicButton('Começar', start, height: 66)),
+                            const SizedBox(width: 10),
+                            Expanded(child: classicButton('Instruções', () => showInfo('Instruções', 'Responda às 30 perguntas. Cuidado: algumas fases escondem pegadinhas! Se errar, você volta para a primeira pergunta.'), height: 66)),
+                            const SizedBox(width: 10),
+                            Expanded(child: classicButton('Créditos', () => showInfo('Créditos', 'Genio Quiz EoUser\\nFeito para os fãs do canal EoUserAmong.'), height: 66)),
+                          ]),
+                          const SizedBox(height: 14),
+                          Text('Uma aventura cheia de pegadinhas!', textAlign: TextAlign.center,
+                            style: GoogleFonts.caveat(fontSize: 22, color: Colors.black)),
+                        ],
+                      )),
+                    ],
+                  );
+                }
+                return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Text('Genio Quiz', style: GoogleFonts.caveat(fontSize: 58, fontWeight: FontWeight.w700, color: Colors.black)),
+                  const SizedBox(height: 8),
+                  Image.asset('eouser-skin.webp', width: 190, height: 190, fit: BoxFit.contain),
+                  const SizedBox(height: 12),
+                  SizedBox(width: 250, child: Column(children: [
+                    classicButton('Começar', start, height: 58),
+                    const SizedBox(height: 10),
+                    classicButton('Instruções', () => showInfo('Instruções', 'Responda às 30 perguntas. Cuidado: algumas fases escondem pegadinhas! Se errar, você volta para a primeira pergunta.'), height: 58),
+                    const SizedBox(height: 10),
+                    classicButton('Créditos', () => showInfo('Créditos', 'Genio Quiz EoUser\\nFeito para os fãs do canal EoUserAmong.'), height: 58),
+                  ])),
+                  const SizedBox(height: 18),
+                  Text('Uma aventura cheia de pegadinhas!', style: GoogleFonts.caveat(fontSize: 21, color: Colors.black)),
+                ]);
+              }),
             ),
           )),
         )),
@@ -291,19 +325,19 @@ class _QuizHomeState extends State<QuizHome> {
                 border: Border.all(color: const Color(0xFF8D3D12), width: 4)),
               child: Text('${index + 1}.', style: GoogleFonts.caveat(fontSize: 25, fontWeight: FontWeight.bold, color: Colors.black))),
             const Spacer(),
-            Text('Gênio Quiz EoUser', style: GoogleFonts.caveat(fontSize: 23, color: Colors.black)),
+            Text('Genio Quiz EoUser', style: GoogleFonts.caveat(fontSize: 23, color: Colors.black)),
           ]),
           const SizedBox(height: 18),
           Expanded(flex: 3, child: Center(child: SingleChildScrollView(child: Text(
             q.question, textAlign: TextAlign.center,
-            style: GoogleFonts.caveat(fontSize: 34, fontWeight: FontWeight.w700, color: Colors.black),
+            style: GoogleFonts.caveat(fontSize: 30, fontWeight: FontWeight.w700, color: Colors.black),
           )))),
           if (q.trick != null) Expanded(flex: 2, child: Center(child: trickWidget(q.trick!))),
           if (q.trick == null) const Spacer(flex: 1),
           Expanded(flex: 4, child: GridView.count(
             physics: const NeverScrollableScrollPhysics(),
             crossAxisCount: 2, crossAxisSpacing: 12, mainAxisSpacing: 12,
-            childAspectRatio: 2.45,
+            childAspectRatio: 4.4,
             children: List.generate(4, (i) => classicButton(q.options[i], locked ? null : () => choose(i), height: double.infinity)),
           )),
           if (feedback != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(feedback!, textAlign: TextAlign.center,
