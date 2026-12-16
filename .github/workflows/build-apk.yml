@@ -18,6 +18,8 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - name: Configurar cache do Gradle
+        uses: gradle/actions/setup-gradle@v4
       - name: Criar estrutura Android
         run: |
           flutter create --platforms=android --org com.eouser --project-name genio_quiz_eouser scaffold
@@ -27,7 +29,21 @@ jobs:
       - name: Validar projeto
         run: flutter analyze --no-fatal-infos
       - name: Compilar APK release
-        run: flutter build apk --release
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            echo "Tentativa de compilação $attempt de 3"
+            if flutter build apk --release; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              wait_time=$((attempt * 45))
+              echo "Falha durante download de dependências. Aguardando ${wait_time}s antes de tentar novamente..."
+              sleep "$wait_time"
+            fi
+          done
+          echo "A compilação falhou após 3 tentativas."
+          exit 1
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
