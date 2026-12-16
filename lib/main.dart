@@ -256,9 +256,10 @@ class _QuizHomeState extends State<QuizHome> {
                     children: [
                       Expanded(flex: 5, child: Center(
                         child: Image.asset('assets/genio_quiz_icon.jpg',
-                          width: box.maxWidth * 0.34,
-                          height: MediaQuery.of(context).size.height * 0.72,
-                          fit: BoxFit.contain),
+                          width: (box.maxWidth * 0.30).clamp(0.0, 250.0),
+                          height: 250,
+                          fit: BoxFit.contain,
+                          filterQuality: FilterQuality.high),
                       )),
                       Expanded(flex: 6, child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -284,7 +285,7 @@ class _QuizHomeState extends State<QuizHome> {
                 return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Text('Genio Quiz', style: GoogleFonts.caveat(fontSize: 58, fontWeight: FontWeight.w700, color: Colors.black)),
                   const SizedBox(height: 8),
-                  Image.asset('assets/genio_quiz_icon.jpg', width: 230, height: 230, fit: BoxFit.contain),
+                  Image.asset('assets/genio_quiz_icon.jpg', width: 230, height: 230, fit: BoxFit.contain, filterQuality: FilterQuality.high),
                   const SizedBox(height: 12),
                   SizedBox(width: 250, child: Column(children: [
                     classicButton('Começar', start, height: 58),
@@ -337,7 +338,7 @@ class _QuizHomeState extends State<QuizHome> {
           Expanded(flex: 4, child: GridView.count(
             physics: const NeverScrollableScrollPhysics(),
             crossAxisCount: 2, crossAxisSpacing: 12, mainAxisSpacing: 12,
-            childAspectRatio: 4.4,
+            childAspectRatio: 8.5,
             children: List.generate(4, (i) => classicButton(q.options[i], locked ? null : () => choose(i), height: double.infinity)),
           )),
           if (feedback != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(feedback!, textAlign: TextAlign.center,
