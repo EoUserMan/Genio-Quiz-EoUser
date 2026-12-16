@@ -40,30 +40,30 @@ const questions = <QuizQuestion>[
   QuizQuestion('Em que dia o canal EoUserAmong foi criado?', ['10 de fevereiro de 2025','10 de março de 2025','15 de fevereiro de 2024','15 de fevereiro de 2025'], answer: 0),
   QuizQuestion('Antes de Among Us, qual era o tema do canal?', ['Minecraft','Roblox','Free Fire','Geometry Dash'], answer: 1),
   QuizQuestion('Qual foi o título do vídeo publicado em 6 de fevereiro de 2026?', ['QUEM ENTENDEU ENTENDEU','5 KILLS CARA','COMO?','minha função e preguiça'], answer: 0),
-  QuizQuestion('Qual destes títulos é de um vídeo de meme publicado em 4 de dezembro?', ['Edit do Gotham Chess','A AI CHAVINHO','Nova função do Among Us','virei USERNAOFOBICO no among us'], answer: 3),
+  QuizQuestion('Qual título de vídeo publicado em 4 de dezembro aparece no canal?', ['Edit do Gotham Chess','A AI CHAVINHO','Nova função do Among Us','virei USERNAOFOBICO no among us'], answer: 3),
   QuizQuestion('Qual vídeo anuncia um mod que permite começar uma partida com uma pessoa?', ['EU CRIEI UM MOD QUE DÁ PRA COMEÇAR UMA PARTIDA COM 1 PESSOA??????','Among us mas se eu morrer o vídeo acaba','Eu sou o Rei do Among','Como provar inocência no among us'], answer: 0),
   QuizQuestion('Qual título aparece nos vídeos do canal?', ['A AI CHAVINHO','Tutorial de Minecraft','Pangeia 2','Como instalar Roblox'], answer: 0),
-  QuizQuestion('Qual título aparece entre os vídeos do canal?', ['Pangeia','BEBÊ 🍼 #amongus','AURA #amongus','AI CHAVINHO #amongus'], answer: 0),
+  QuizQuestion('Qual destes títulos tem um emoji no nome?', ['BEBÊ 🍼 #amongus','AURA #amongus','Pangeia','AI CHAVINHO #amongus'], answer: 0),
   QuizQuestion('Qual série aparece no canal?', ['POV: CAQUIFOBIA','TIERLIST DE YOUTUBERS #1','AURA','BEBÊ'], answer: 1),
   QuizQuestion('Complete o título: “Among us mas se eu morrer...”', ['...todo mundo perde','...o vídeo acaba','...eu viro fantasma','...a partida reinicia'], answer: 1),
   QuizQuestion('Qual é o título do Short “nova função...” ?', ['nova função do among hehe','amei essa função','AI CHAVINHO','AURA'], answer: 0),
   QuizQuestion('Qual destes títulos apareceu no canal?', ['o Influencer tá na maldade','Rapaz... eu sou um alienígena','Socorro @MiguelGamesyt.','Eu sou o Rei do Among'], answer: 0),
-  QuizQuestion('Qual vídeo tem “alienígena” no título?', ['Eu sou o Rei do Among','Rapaz... eu sou um alienígena','AURA #amongus','BEBÊ 🍼 #amongus'], answer: 1),
+  QuizQuestion('Qual título do canal menciona um alienígena?', ['Eu sou o Rei do Among','Rapaz... eu sou um alienígena','AURA #amongus','BEBÊ 🍼 #amongus'], answer: 1),
   QuizQuestion('Qual título de Short aparece no canal?', ['jogar no Touch e Fogo 🔥🔥','POV: PRETOFOBIA','POV: CAQUIFOBIA','AURA'], answer: 0),
   QuizQuestion('Qual cor aparece no título “POV: TEORIA DO ROSADO”?', ['Verde','Rosado','Ciano','Caqui'], answer: 1),
   QuizQuestion('Qual vídeo tem “CHAVINHO” no título?', ['AI CHAVINHO #amongus','A AI DO AMONG','Chaves no Among Us','O Chavinho voltou'], answer: 0),
   QuizQuestion('Qual é o título do vídeo sobre provar inocência?', ['Como ganhar sempre no among us','Como provar inocência no among us','Como ser impostor','Como achar o impostor'], answer: 1),
   QuizQuestion('Qual destes títulos de POV aparece no canal?', ['POV: CIANOFOBICO','POV: VERMELHOFOBIA','POV: CAQUIFOBIA','POV: PRETOFOBIA'], answer: 0),
-  QuizQuestion('Qual destes títulos aparece entre os Shorts do canal?', ['BEBÊ 🍼 #amongus','Tutorial de Roblox','Minecraft com amigos','Pangeia 2'], answer: 0),
+  QuizQuestion('Qual destes títulos é um Short de Among Us?', ['BEBÊ 🍼 #amongus','Tutorial de Roblox','Minecraft com amigos','Pangeia 2'], answer: 0),
   QuizQuestion('Qual é o título do Short com “BEBÊ”?', ['BEBÊ 🍼 #amongus','AURA #amongus','Mimir #amongus','six seven🔥🔥🔥'], answer: 0),
   QuizQuestion('Complete o título: “MINHA FUNÇÃO É...”', ['...IMPOSTOR','...PREGUIÇA','...MÉDICO','...INFLUENCER'], answer: 1),
   QuizQuestion('Qual destes títulos aparece no canal?', ['ESSES VIDEOS IRRITAM','I will stick with you','Socorro @MiguelGamesyt.','Pangeia'], answer: 0),
   QuizQuestion('Qual título em inglês apareceu nos Shorts?', ['Stay with me','I will stick with you','Among us forever','Don’t leave me'], answer: 1),
-  QuizQuestion('Qual título de vídeo foi publicado em 4 de dezembro?', ['Pangeia','Socorro @MiguelGamesyt.','Rapaz... eu sou um alienígena','virei USERNAOFOBICO no among us'], answer: 1),
-  QuizQuestion('Qual título fala sobre uma partida com 67 pessoas?', ['67 pessoas nessa partida (nem tô zuando)','67 impostores no Among Us','A maior partida do mundo','67 pessoas e um impostor'], answer: 0),
+  QuizQuestion('Qual destes vídeos foi publicado em 4 de dezembro?', ['Pangeia','Socorro @MiguelGamesyt.','Rapaz... eu sou um alienígena','virei USERNAOFOBICO no among us'], answer: 1),
+  QuizQuestion('Qual título menciona a quantidade de pessoas em uma partida?', ['67 pessoas nessa partida (nem tô zuando)','67 impostores no Among Us','A maior partida do mundo','67 pessoas e um impostor'], answer: 0),
   QuizQuestion('Complete o título: “Rapaz... eu sou um...”', ['...impostor','...alienígena','...caqui','...mentalista'], answer: 1),
   QuizQuestion('Qual Short tem o título “Mimir #amongus”?', ['O publicado em 6 de dezembro','O publicado em 1 de dezembro','O publicado em 10 de dezembro','O publicado em 14 de dezembro'], answer: 0),
-  QuizQuestion('Qual é o título do vídeo sobre uma partida com 67 pessoas?', ['67 pessoas nessa partida (nem tô zuando)','67 impostores no Among Us','A maior partida do mundo','67 pessoas e um impostor'], answer: 0),
+  QuizQuestion('Qual título do canal fala de uma partida com 67 pessoas?', ['67 pessoas nessa partida (nem tô zuando)','67 impostores no Among Us','A maior partida do mundo','67 pessoas e um impostor'], answer: 0),
   QuizQuestion('Qual destes títulos aparece no canal?', ['Eu sou o Rei do Among','Pangeia','BEBÊ 🍼','AURA'], answer: 0),
   QuizQuestion('Qual é o título do Short publicado em 14 de dezembro?', ['Mimir','six seven🔥🔥🔥','I will stick with you','AURA'], answer: 1),
   QuizQuestion('Qual destes títulos aparece no canal?', ['Mimir #amongus','Pangeia 2','Tutorial de Minecraft','O segredo do Roblox'], answer: 0),
@@ -249,15 +249,15 @@ class _QuizHomeState extends State<QuizHome> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
               child: LayoutBuilder(builder: (context, box) {
-                final wide = box.maxWidth > box.maxHeight;
+                final wide = MediaQuery.of(context).orientation == Orientation.landscape;
                 if (wide) {
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Expanded(flex: 5, child: Center(
-                        child: Image.asset('eouser-skin.webp',
+                        child: Image.asset('assets/genio_quiz_icon.jpg',
                           width: box.maxWidth * 0.34,
-                          height: box.maxHeight * 0.82,
+                          height: MediaQuery.of(context).size.height * 0.72,
                           fit: BoxFit.contain),
                       )),
                       Expanded(flex: 6, child: Column(
@@ -284,7 +284,7 @@ class _QuizHomeState extends State<QuizHome> {
                 return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Text('Genio Quiz', style: GoogleFonts.caveat(fontSize: 58, fontWeight: FontWeight.w700, color: Colors.black)),
                   const SizedBox(height: 8),
-                  Image.asset('eouser-skin.webp', width: 190, height: 190, fit: BoxFit.contain),
+                  Image.asset('assets/genio_quiz_icon.jpg', width: 230, height: 230, fit: BoxFit.contain),
                   const SizedBox(height: 12),
                   SizedBox(width: 250, child: Column(children: [
                     classicButton('Começar', start, height: 58),
