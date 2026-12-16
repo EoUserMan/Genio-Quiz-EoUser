@@ -28,8 +28,9 @@ jobs:
           from pathlib import Path
           manifest = Path('android/app/src/main/AndroidManifest.xml')
           content = manifest.read_text()
-          content = content.replace('android:label="genio_quiz_eouser"', 'android:label="Genio Quiz EoUser"')
-          content = content.replace('<activity\\n', '<activity\\n            android:screenOrientation="landscape"\\n', 1)
+          import re
+          content = re.sub(r'android:label="[^"]+"', 'android:label="Genio Quiz EoUser"', content, count=1)
+          content = content.replace('<activity', '<activity\n            android:screenOrientation="landscape"', 1)
           manifest.write_text(content)
           PY
       - name: Baixar dependências
